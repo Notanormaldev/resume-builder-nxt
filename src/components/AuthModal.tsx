@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Spinner } from "./Icons";
+import { Spinner, BrandLogo } from "./Icons";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -52,20 +52,20 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-      <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-xs animate-in fade-in">
+      <div className="bg-white rounded-xl max-w-sm w-full shadow-2xl border border-zinc-200 overflow-hidden">
         {/* Header Tabs */}
-        <div className="flex border-b border-slate-200 bg-slate-50/50">
+        <div className="flex border-b border-zinc-200 bg-zinc-50/70">
           <button
             type="button"
             onClick={() => {
               setMode("login");
               setError(null);
             }}
-            className={`flex-1 py-3 text-xs font-bold transition-all ${
+            className={`flex-1 py-2.5 text-xs font-semibold transition-all ${
               mode === "login"
-                ? "text-indigo-600 border-b-2 border-indigo-600 bg-white"
-                : "text-slate-500 hover:text-slate-900"
+                ? "text-zinc-950 border-b-2 border-zinc-950 bg-white"
+                : "text-zinc-500 hover:text-zinc-900"
             }`}
           >
             Sign In
@@ -76,10 +76,10 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
               setMode("register");
               setError(null);
             }}
-            className={`flex-1 py-3 text-xs font-bold transition-all ${
+            className={`flex-1 py-2.5 text-xs font-semibold transition-all ${
               mode === "register"
-                ? "text-indigo-600 border-b-2 border-indigo-600 bg-white"
-                : "text-slate-500 hover:text-slate-900"
+                ? "text-zinc-950 border-b-2 border-zinc-950 bg-white"
+                : "text-zinc-500 hover:text-zinc-900"
             }`}
           >
             Create Account
@@ -87,20 +87,21 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="text-center pb-2">
-            <h3 className="text-base font-bold text-slate-900">
-              {mode === "login" ? "Welcome back!" : "Start building for free"}
+        <form onSubmit={handleSubmit} className="p-5 md:p-6 space-y-3.5">
+          <div className="flex flex-col items-center text-center pb-1">
+            <BrandLogo className="w-8 h-8 mb-2" />
+            <h3 className="text-sm font-bold text-zinc-950">
+              {mode === "login" ? "Welcome back" : "Create your account"}
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-[11px] text-zinc-500 mt-0.5">
               {mode === "login"
-                ? "Sign in to save and access your resumes"
-                : "Register in seconds to enable cloud sync"}
+                ? "Sign in to synchronize your resumes"
+                : "Sign up to enable instant cloud auto-save"}
             </p>
           </div>
 
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700">
+            <div className="p-2.5 bg-rose-50 border border-rose-200 rounded-md text-xs text-rose-700">
               {error}
             </div>
           )}
@@ -108,7 +109,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
           {mode === "register" && (
             <>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 mb-1">
                   Full Name
                 </label>
                 <input
@@ -116,13 +117,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. John Doe"
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                  placeholder="e.g. Alex Morgan"
+                  className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-zinc-700 mb-1">
                   10-Digit Mobile (Optional)
                 </label>
                 <input
@@ -131,14 +132,14 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="e.g. 9876543210"
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                  className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 />
               </div>
             </>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-zinc-700 mb-1">
               Email Address
             </label>
             <input
@@ -146,13 +147,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. you@example.com"
-              className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              placeholder="e.g. alex@example.com"
+              className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-zinc-700 mb-1">
               Password
             </label>
             <input
@@ -162,16 +163,16 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 6 characters"
-              className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs transition disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
+            className="w-full py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-md text-xs font-medium shadow-2xs transition disabled:opacity-50 flex items-center justify-center gap-2 mt-2"
           >
-            {loading ? <Spinner className="w-4 h-4 text-white" /> : null}
+            {loading ? <Spinner className="w-3.5 h-3.5 text-white" /> : null}
             <span>{mode === "login" ? "Sign In" : "Create Account"}</span>
           </button>
 
@@ -179,9 +180,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
             <button
               type="button"
               onClick={onClose}
-              className="text-xs text-slate-500 hover:text-slate-800"
+              className="text-xs text-zinc-500 hover:text-zinc-950 transition"
             >
-              Continue as Guest (without saving to account)
+              Continue without signing in
             </button>
           </div>
         </form>
@@ -189,4 +190,3 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
     </div>
   );
 }
-

@@ -120,25 +120,22 @@ export default function ProjectsStep({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+    <div className="space-y-4">
+      <div className="bg-white p-5 md:p-6 rounded-xl border border-zinc-200/90 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3 mb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <span>Key Projects</span>
-              <span className="text-xs font-normal text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
-                Step 5 of 7
-              </span>
+            <h2 className="text-base font-bold text-zinc-950 tracking-tight flex items-center gap-2">
+              <span>Notable Projects</span>
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Demonstrate hands-on initiative with notable open-source work, client builds, or high-impact apps.
+            <p className="text-xs text-zinc-500 mt-0.5">
+              Side projects, open-source work, or specialized client builds.
             </p>
           </div>
 
           <button
             type="button"
             onClick={addProject}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white shadow-2xs transition"
           >
             <PlusIcon className="w-3.5 h-3.5" />
             <span>Add Project</span>
@@ -146,30 +143,30 @@ export default function ProjectsStep({
         </div>
 
         {projects.length === 0 ? (
-          <div className="text-center py-10 border border-dashed border-slate-200 rounded-xl bg-slate-50/50">
-            <p className="text-xs text-slate-500 mb-3">No projects added yet.</p>
+          <div className="text-center py-8 border border-dashed border-zinc-200 rounded-lg bg-zinc-50/50">
+            <p className="text-xs text-zinc-500 mb-2.5">No projects added yet.</p>
             <button
               onClick={addProject}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white"
             >
               <PlusIcon className="w-3.5 h-3.5" />
-              <span>Add Your First Project</span>
+              <span>Add First Project</span>
             </button>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {projects.map((item, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl border border-slate-200 bg-slate-50/30 hover:bg-white transition-all space-y-4"
+                className="p-4 rounded-lg border border-zinc-200 bg-zinc-50/40 hover:bg-white transition-all space-y-3"
               >
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                <div className="flex items-center justify-between border-b border-zinc-100 pb-2.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-800">
                     Project #{index + 1}: {item.title || "Untitled Project"}
                   </span>
                   <button
                     onClick={() => removeProject(index)}
-                    className="text-xs text-rose-500 hover:text-rose-700 flex items-center gap-1 hover:bg-rose-50 px-2 py-1 rounded-lg transition"
+                    className="text-xs text-zinc-400 hover:text-rose-600 flex items-center gap-1 hover:bg-zinc-100 px-2 py-0.5 rounded transition"
                   >
                     <TrashIcon className="w-3.5 h-3.5" />
                     <span>Remove</span>
@@ -178,56 +175,56 @@ export default function ProjectsStep({
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="md:col-span-1">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Project Name <span className="text-rose-500">*</span>
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">
+                      Project Name <span className="text-zinc-400">*</span>
                     </label>
                     <input
                       type="text"
                       value={item.title || ""}
                       onChange={(e) => updateItem(index, "title", e.target.value)}
-                      placeholder="e.g. Distributed Task Queue"
-                      className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white"
+                      placeholder="e.g. Distributed Cache"
+                      className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Live Demo URL</label>
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">Live URL</label>
                     <input
                       type="text"
                       value={item.liveurl || ""}
                       onChange={(e) => updateItem(index, "liveurl", e.target.value)}
-                      placeholder="e.g. app.demo.io"
-                      className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white"
+                      placeholder="e.g. cache.demo.app"
+                      className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Repository URL</label>
+                    <label className="block text-xs font-medium text-zinc-700 mb-1">Repository URL</label>
                     <input
                       type="text"
                       value={item.githuburl || ""}
                       onChange={(e) => updateItem(index, "githuburl", e.target.value)}
-                      placeholder="e.g. github.com/user/project"
-                      className="w-full text-xs px-3 py-2 rounded-lg border border-slate-200 bg-white"
+                      placeholder="e.g. github.com/user/repo"
+                      className="w-full text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                     />
                   </div>
                 </div>
 
                 {/* Tech Stack Tags */}
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                    Technologies / Tools Used
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+                    Technologies Used
                   </label>
                   <div className="flex flex-wrap items-center gap-1.5 mb-2">
                     {item.techStack?.map((tech, tidx) => (
                       <span
                         key={tidx}
-                        className="inline-flex items-center gap-1 text-xs bg-slate-200/80 text-slate-800 px-2 py-0.5 rounded-md"
+                        className="inline-flex items-center gap-1 text-[11px] bg-zinc-100 text-zinc-800 border border-zinc-200/80 px-2 py-0.5 rounded-md font-mono"
                       >
                         <span>{tech}</span>
                         <button
                           onClick={() => removeTechTag(index, tidx)}
-                          className="text-slate-500 hover:text-slate-900 ml-0.5"
+                          className="text-zinc-400 hover:text-zinc-900 ml-0.5"
                         >
                           ×
                         </button>
@@ -246,13 +243,13 @@ export default function ProjectsStep({
                           addTechTag(index);
                         }
                       }}
-                      placeholder="Type a tech (e.g. Next.js) and press Enter"
-                      className="text-xs px-3 py-1.5 rounded-lg border border-slate-200 bg-white flex-1"
+                      placeholder="Add tech tag (e.g. Redis) + Enter"
+                      className="text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white flex-1 focus:outline-none focus:ring-1 focus:ring-zinc-950"
                     />
                     <button
                       type="button"
                       onClick={() => addTechTag(index)}
-                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg font-medium"
+                      className="px-2.5 py-1.5 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 text-xs rounded-md font-medium"
                     >
                       Add
                     </button>
@@ -262,19 +259,19 @@ export default function ProjectsStep({
                 {/* Description */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-medium text-slate-700">
-                      Project Description & Impact
+                    <label className="block text-xs font-medium text-zinc-700">
+                      Description & Architecture
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() =>
                           setActiveAiIndex(activeAiIndex === index ? null : index)
                         }
-                        className="flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded-md"
+                        className="flex items-center gap-1 text-[11px] font-medium text-zinc-700 hover:text-zinc-950 bg-white border border-zinc-200 px-2 py-0.5 rounded-md hover:bg-zinc-50"
                       >
-                        <SparklesIcon className="w-3 h-3" />
-                        <span>AI Assistant</span>
+                        <SparklesIcon className="w-3 h-3 text-zinc-500" />
+                        <span>AI Assist</span>
                       </button>
 
                       {item.description && item.description.length > 20 && (
@@ -282,12 +279,12 @@ export default function ProjectsStep({
                           type="button"
                           disabled={polishingIndex === index}
                           onClick={() => polishDescription(index)}
-                          className="flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md"
+                          className="flex items-center gap-1 text-[11px] font-medium text-zinc-700 hover:text-zinc-950 bg-white border border-zinc-200 px-2 py-0.5 rounded-md hover:bg-zinc-50"
                         >
                           {polishingIndex === index ? (
-                            <Spinner className="w-3 h-3" />
+                            <Spinner className="w-3 h-3 text-zinc-600" />
                           ) : (
-                            <SparklesIcon className="w-3 h-3 text-amber-500" />
+                            <SparklesIcon className="w-3 h-3 text-zinc-400" />
                           )}
                           <span>Polish</span>
                         </button>
@@ -297,19 +294,19 @@ export default function ProjectsStep({
 
                   {/* AI Generator Accordion */}
                   {activeAiIndex === index && (
-                    <div className="mb-3 p-3 rounded-lg bg-indigo-50/70 border border-indigo-100 text-xs space-y-2">
-                      <div className="flex justify-between font-semibold text-indigo-900">
-                        <span>Generate project summary for &quot;{item.title || "this project"}&quot;</span>
-                        <button onClick={() => setActiveAiIndex(null)} className="text-slate-400">
+                    <div className="mb-2.5 p-3 rounded-md bg-zinc-50 border border-zinc-200 text-xs space-y-2">
+                      <div className="flex justify-between font-semibold text-zinc-900">
+                        <span>Generate concise overview for &quot;{item.title || "this project"}&quot;</span>
+                        <button onClick={() => setActiveAiIndex(null)} className="text-zinc-400 hover:text-zinc-700">
                           ✕
                         </button>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] text-slate-600">Experience level:</span>
+                        <span className="text-[11px] text-zinc-600">Level:</span>
                         <select
                           value={expLevel}
                           onChange={(e) => setExpLevel(e.target.value)}
-                          className="text-xs px-2 py-1 rounded bg-white border border-slate-200"
+                          className="text-xs px-2 py-1 rounded bg-white border border-zinc-200"
                         >
                           <option value="Entry-level">Entry-level</option>
                           <option value="Mid-level">Mid-level</option>
@@ -318,7 +315,7 @@ export default function ProjectsStep({
                         <button
                           onClick={() => generateProjectDescription(index)}
                           disabled={loadingAi}
-                          className="ml-auto flex items-center gap-1.5 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded text-xs font-medium"
+                          className="ml-auto flex items-center gap-1 px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-white rounded text-xs font-medium"
                         >
                           {loadingAi ? <Spinner className="w-3 h-3" /> : <SparklesIcon className="w-3 h-3" />}
                           <span>Generate</span>
@@ -331,8 +328,8 @@ export default function ProjectsStep({
                     rows={3}
                     value={item.description || ""}
                     onChange={(e) => updateItem(index, "description", e.target.value)}
-                    placeholder="Built a real-time collaborative workspace supporting 500 concurrent connections, achieving 99.9% uptime..."
-                    className="w-full text-xs p-3 rounded-lg border border-slate-200 bg-white leading-relaxed focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    placeholder="Built a real-time event streaming processor handling 50k events/sec with sub-second alert dispatching..."
+                    className="w-full text-xs p-2.5 rounded-md border border-zinc-200 bg-white leading-relaxed focus:outline-none focus:ring-1 focus:ring-zinc-950"
                   />
                 </div>
               </div>
@@ -343,4 +340,3 @@ export default function ProjectsStep({
     </div>
   );
 }
-

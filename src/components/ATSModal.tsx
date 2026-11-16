@@ -11,7 +11,7 @@ interface ATSModalProps {
   onAddSkill: (skill: string) => void;
 }
 
- export default function ATSModal({
+export default function ATSModal({
   isOpen,
   onClose,
   resumeData,
@@ -24,7 +24,6 @@ interface ATSModalProps {
 
   if (!isOpen) return null;
 
-  // Compile full resume text for ATS evaluation
   const compileResumeText = () => {
     const lines: string[] = [];
     if (resumeData.title) lines.push(`Title: ${resumeData.title}`);
@@ -92,7 +91,6 @@ interface ATSModalProps {
     }
   };
 
-  // Compute overall score
   const breakdown = atsResult?.breakdown || {
     keywords: 0,
     sections: 0,
@@ -107,10 +105,10 @@ interface ATSModalProps {
       (breakdown.formatting || 0)
   );
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return "text-emerald-600 border-emerald-500 bg-emerald-50";
-    if (score >= 60) return "text-amber-600 border-amber-500 bg-amber-50";
-    return "text-rose-600 border-rose-500 bg-rose-50";
+  const getScoreBadgeColor = (score: number) => {
+    if (score >= 80) return "text-emerald-700 bg-emerald-50 border-emerald-300";
+    if (score >= 60) return "text-amber-700 bg-amber-50 border-amber-300";
+    return "text-rose-700 bg-rose-50 border-rose-300";
   };
 
   const handleAddKeyword = (kw: string) => {
@@ -119,150 +117,150 @@ interface ATSModalProps {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-      <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-xs animate-in fade-in">
+      <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-zinc-200 overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
-          <div className="flex items-center gap-2">
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
-              <SparklesIcon className="w-5 h-5" />
+        <div className="px-5 py-4 border-b border-zinc-200 flex items-center justify-between bg-zinc-50/70">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 bg-zinc-900 text-white rounded-lg">
+              <SparklesIcon className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
-                AI ATS Score & Keyword Audit
+              <h2 className="text-sm font-bold text-zinc-950">
+                ATS Compatibility & Keyword Audit
               </h2>
-              <p className="text-xs text-slate-500">
-                Strict Applicant Tracking System evaluation with actionable feedback
+              <p className="text-[11px] text-zinc-500">
+                Parser compliance, keyword frequency, and readability scoring
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 text-lg p-1 rounded-lg"
+            className="text-zinc-400 hover:text-zinc-800 text-base p-1 rounded-md"
           >
             ✕
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-5 md:p-6 space-y-5">
           {!atsResult && !loading && (
             <div className="text-center py-8 space-y-3">
-              <div className="w-16 h-16 mx-auto bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center text-2xl font-bold">
-                🎯
+              <div className="w-12 h-12 mx-auto bg-zinc-100 text-zinc-800 rounded-xl flex items-center justify-center text-xl font-bold border border-zinc-200">
+                📊
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">
-                Ready to analyze your resume against ATS bots?
+              <h3 className="text-sm font-bold text-zinc-900">
+                Evaluate your resume against recruiter ATS filters
               </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
-                We will grade keyword relevance, structure completeness, quantifiable impact, and formatting to help you pass automated recruiter filters.
+              <p className="text-xs text-zinc-500 max-w-md mx-auto">
+                Evaluates keyword density, formatting structure, quantifiable metrics, and section completeness.
               </p>
               {error && <p className="text-xs text-rose-600">{error}</p>}
               <button
                 onClick={handleRunAnalysis}
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs transition"
+                className="mt-2 inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium shadow-2xs transition"
               >
-                <SparklesIcon className="w-4 h-4" />
+                <SparklesIcon className="w-3.5 h-3.5" />
                 <span>Run Full ATS Audit</span>
               </button>
             </div>
           )}
 
           {loading && (
-            <div className="text-center py-12 space-y-3">
-              <Spinner className="w-8 h-8 text-indigo-600 mx-auto" />
-              <p className="text-xs font-semibold text-slate-700">
-                Analyzing resume against ATS scoring algorithms...
+            <div className="text-center py-12 space-y-2.5">
+              <Spinner className="w-6 h-6 text-zinc-900 mx-auto" />
+              <p className="text-xs font-medium text-zinc-800">
+                Running automated candidate screening audit...
               </p>
-              <p className="text-[11px] text-slate-400">
-                Evaluating keywords, action verbs, and section completeness
+              <p className="text-[11px] text-zinc-400">
+                Benchmarking against industry ATS parsing standards
               </p>
             </div>
           )}
 
           {atsResult && !loading && (
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Score Card */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-center sm:text-left">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                    Overall ATS Compatibility
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-0.5">
+                    Compatibility Index
                   </div>
-                  <div className="text-2xl font-extrabold text-slate-900">
+                  <div className="text-xl font-bold text-zinc-950">
                     {totalScore >= 80
-                      ? "Excellent Candidate Profile"
+                      ? "High Interview Probability"
                       : totalScore >= 60
-                      ? "Good, but needs refinement"
-                      : "Needs Significant Optimization"}
+                      ? "Moderate Match — Action Needed"
+                      : "Low Match — Revisions Required"}
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Scored out of 100 based on strict corporate filtering criteria
+                  <p className="text-xs text-zinc-500 mt-0.5">
+                    Calculated out of 100 based on keyword match & structure
                   </p>
                 </div>
 
                 <div
-                  className={`w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center font-black ${getScoreColor(
+                  className={`w-18 h-18 rounded-xl border flex flex-col items-center justify-center font-bold ${getScoreBadgeColor(
                     totalScore
                   )}`}
                 >
                   <span className="text-2xl leading-none">{totalScore}</span>
-                  <span className="text-[10px] font-semibold text-slate-500">/ 100</span>
+                  <span className="text-[10px] font-medium opacity-70">/ 100</span>
                 </div>
               </div>
 
               {/* Breakdown Bars */}
-              <div className="space-y-2.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Scoring Breakdown
+              <div className="space-y-2">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                  Scoring Criteria
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div className="p-2.5 bg-zinc-50 rounded-lg border border-zinc-200/80">
                     <div className="flex justify-between mb-1">
-                      <span className="text-slate-700 font-medium">Keywords Relevance</span>
-                      <span className="font-bold text-slate-900">{breakdown.keywords || 0} / 30</span>
+                      <span className="text-zinc-700 font-medium">Keywords Match</span>
+                      <span className="font-semibold text-zinc-900">{breakdown.keywords || 0} / 30</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-zinc-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full"
+                        className="h-full bg-zinc-900 rounded-full"
                         style={{ width: `${((breakdown.keywords || 0) / 30) * 100}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                  <div className="p-2.5 bg-zinc-50 rounded-lg border border-zinc-200/80">
                     <div className="flex justify-between mb-1">
-                      <span className="text-slate-700 font-medium">Section Completeness</span>
-                      <span className="font-bold text-slate-900">{breakdown.sections || 0} / 25</span>
+                      <span className="text-zinc-700 font-medium">Section Completeness</span>
+                      <span className="font-semibold text-zinc-900">{breakdown.sections || 0} / 25</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-zinc-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full"
+                        className="h-full bg-zinc-900 rounded-full"
                         style={{ width: `${((breakdown.sections || 0) / 25) * 100}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                  <div className="p-2.5 bg-zinc-50 rounded-lg border border-zinc-200/80">
                     <div className="flex justify-between mb-1">
-                      <span className="text-slate-700 font-medium">Content Impact & Verbs</span>
-                      <span className="font-bold text-slate-900">{breakdown.content || 0} / 25</span>
+                      <span className="text-zinc-700 font-medium">Content Impact & Verbs</span>
+                      <span className="font-semibold text-zinc-900">{breakdown.content || 0} / 25</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-zinc-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full"
+                        className="h-full bg-zinc-900 rounded-full"
                         style={{ width: `${((breakdown.content || 0) / 25) * 100}%` }}
                       />
                     </div>
                   </div>
 
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                  <div className="p-2.5 bg-zinc-50 rounded-lg border border-zinc-200/80">
                     <div className="flex justify-between mb-1">
-                      <span className="text-slate-700 font-medium">Formatting & Readability</span>
-                      <span className="font-bold text-slate-900">{breakdown.formatting || 0} / 20</span>
+                      <span className="text-zinc-700 font-medium">Formatting & Readability</span>
+                      <span className="font-semibold text-zinc-900">{breakdown.formatting || 0} / 20</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-zinc-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-indigo-600 rounded-full"
+                        className="h-full bg-zinc-900 rounded-full"
                         style={{ width: `${((breakdown.formatting || 0) / 20) * 100}%` }}
                       />
                     </div>
@@ -272,15 +270,15 @@ interface ATSModalProps {
 
               {/* Missing Sections */}
               {atsResult.missingSections && atsResult.missingSections.length > 0 && (
-                <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl">
-                  <h4 className="text-xs font-bold text-rose-900 uppercase tracking-wider mb-1">
-                    Missing Required Sections
+                <div className="p-3 bg-rose-50/70 border border-rose-200 rounded-lg">
+                  <h4 className="text-xs font-bold text-rose-900 mb-1">
+                    Missing Recommended Sections
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {atsResult.missingSections.map((sec: string, idx: number) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 bg-white text-rose-700 border border-rose-200 rounded text-xs font-medium"
+                        className="px-2 py-0.5 bg-white text-rose-700 border border-rose-200 rounded text-xs"
                       >
                         {sec}
                       </span>
@@ -290,12 +288,12 @@ interface ATSModalProps {
               )}
 
               {/* Strengths & Improvements */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 bg-emerald-50/50 rounded-xl border border-emerald-100 space-y-2">
-                  <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider">
-                    Key Strengths
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200/80 space-y-2">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-800">
+                    Profile Strengths
                   </h4>
-                  <ul className="text-xs text-slate-700 space-y-1.5">
+                  <ul className="text-xs text-zinc-700 space-y-1.5">
                     {atsResult.strengths?.map((str: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-1.5">
                         <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -305,14 +303,14 @@ interface ATSModalProps {
                   </ul>
                 </div>
 
-                <div className="p-4 bg-amber-50/50 rounded-xl border border-amber-100 space-y-2">
-                  <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider">
-                    Actionable Improvements
+                <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200/80 space-y-2">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-800">
+                    Targeted Improvements
                   </h4>
-                  <ul className="text-xs text-slate-700 space-y-1.5">
+                  <ul className="text-xs text-zinc-700 space-y-1.5">
                     {atsResult.improvements?.map((imp: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-amber-600 font-bold shrink-0 mt-0.5">•</span>
+                        <span className="text-zinc-500 font-bold shrink-0 mt-0.5">•</span>
                         <span>{imp}</span>
                       </li>
                     ))}
@@ -322,23 +320,23 @@ interface ATSModalProps {
 
               {/* Suggested Keywords */}
               {atsResult.suggestedKeywords && atsResult.suggestedKeywords.length > 0 && (
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                    High-Value Keywords to Add
+                <div className="p-3.5 bg-zinc-50 rounded-lg border border-zinc-200/80 space-y-2">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-zinc-800">
+                    Recommended Keywords to Append
                   </h4>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-zinc-500">
                     Click any keyword below to directly append it to your resume skills list.
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-1">
                     {atsResult.suggestedKeywords.map((kw: string, idx: number) => (
                       <button
                         key={idx}
                         onClick={() => handleAddKeyword(kw)}
                         disabled={addedKeywords[kw]}
-                        className={`text-xs px-2.5 py-1 rounded-lg border font-medium flex items-center gap-1.5 transition ${
+                        className={`text-xs px-2.5 py-1 rounded-md border font-medium flex items-center gap-1 transition ${
                           addedKeywords[kw]
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                            : "bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50"
+                            ? "bg-zinc-200/70 text-zinc-500 border-zinc-300"
+                            : "bg-white text-zinc-800 border-zinc-300 hover:bg-zinc-100"
                         }`}
                       >
                         <span>{addedKeywords[kw] ? "✓" : "+"}</span>
@@ -353,12 +351,12 @@ interface ATSModalProps {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-slate-200 bg-slate-50/50 flex justify-between items-center">
+        <div className="px-5 py-3 border-t border-zinc-200 bg-zinc-50/70 flex justify-between items-center">
           {atsResult ? (
             <button
               onClick={handleRunAnalysis}
               disabled={loading}
-              className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1"
+              className="text-xs text-zinc-700 hover:text-zinc-950 font-medium flex items-center gap-1"
             >
               <SparklesIcon className="w-3.5 h-3.5" />
               <span>Re-run Audit</span>
@@ -368,7 +366,7 @@ interface ATSModalProps {
           )}
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 bg-slate-100 rounded-xl transition"
+            className="px-3.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200 bg-zinc-100 rounded-lg transition"
           >
             Close
           </button>
@@ -377,4 +375,3 @@ interface ATSModalProps {
     </div>
   );
 }
-

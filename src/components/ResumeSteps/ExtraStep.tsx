@@ -42,23 +42,20 @@ export default function ExtraStep({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <span>Certifications & Achievements</span>
-            <span className="text-xs font-normal text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
-              Step 7 of 7
-            </span>
+    <div className="space-y-4">
+      <div className="bg-white p-5 md:p-6 rounded-xl border border-zinc-200/90 shadow-2xs space-y-5">
+        <div className="border-b border-zinc-100 pb-3">
+          <h2 className="text-base font-bold text-zinc-950 tracking-tight flex items-center gap-2">
+            <span>Certifications & Honors</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
-            Include high-value industry certifications, hackathon awards, honors, or open-source recognition.
+          <p className="text-xs text-zinc-500 mt-0.5">
+            Verified industry certifications, open-source recognition, and competitive honors.
           </p>
         </div>
 
         {/* Certifications Section */}
-        <div className="space-y-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+        <div className="space-y-2.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700">
             Professional Certifications
           </label>
 
@@ -74,28 +71,28 @@ export default function ExtraStep({
                 }
               }}
               placeholder="e.g. AWS Certified Solutions Architect – Associate"
-              className="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white"
+              className="flex-1 text-xs px-3 py-2 rounded-lg border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
             />
             <button
               type="button"
               onClick={addCert}
-              className="flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-white"
+              className="flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white"
             >
               <PlusIcon className="w-3.5 h-3.5" />
               <span>Add</span>
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {certifications.map((cert, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/60 rounded-lg text-xs"
+                className="flex items-center justify-between p-2 bg-zinc-50 border border-zinc-200/70 rounded-md text-xs"
               >
-                <span className="text-slate-800 font-medium">{cert}</span>
+                <span className="text-zinc-800 font-medium">{cert}</span>
                 <button
                   onClick={() => removeCert(idx)}
-                  className="text-slate-400 hover:text-rose-500"
+                  className="text-zinc-400 hover:text-rose-600"
                 >
                   <TrashIcon className="w-3.5 h-3.5" />
                 </button>
@@ -105,9 +102,9 @@ export default function ExtraStep({
         </div>
 
         {/* Achievements Section */}
-        <div className="space-y-3 pt-4 border-t border-slate-100">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-            Key Honors & Achievements
+        <div className="space-y-2.5 pt-4 border-t border-zinc-100">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-700">
+            Honors & Achievements
           </label>
 
           <div className="flex gap-2">
@@ -121,29 +118,29 @@ export default function ExtraStep({
                   addAch();
                 }
               }}
-              placeholder="e.g. 1st Place Winner at HackMIT 2023 (300+ teams)"
-              className="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white"
+              placeholder="e.g. Winner at Berkeley HackTech 2019 (250+ teams)"
+              className="flex-1 text-xs px-3 py-2 rounded-lg border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
             />
             <button
               type="button"
               onClick={addAch}
-              className="flex items-center gap-1 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-white"
+              className="flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white"
             >
               <PlusIcon className="w-3.5 h-3.5" />
               <span>Add</span>
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {achievements.map((ach, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200/60 rounded-lg text-xs"
+                className="flex items-center justify-between p-2 bg-zinc-50 border border-zinc-200/70 rounded-md text-xs"
               >
-                <span className="text-slate-800 font-medium">{ach}</span>
+                <span className="text-zinc-800 font-medium">{ach}</span>
                 <button
                   onClick={() => removeAch(idx)}
-                  className="text-slate-400 hover:text-rose-500"
+                  className="text-zinc-400 hover:text-rose-600"
                 >
                   <TrashIcon className="w-3.5 h-3.5" />
                 </button>
@@ -155,4 +152,3 @@ export default function ExtraStep({
     </div>
   );
 }
-

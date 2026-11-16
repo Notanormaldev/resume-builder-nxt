@@ -19,7 +19,9 @@ export default function SummaryStep({
   const [showAiModal, setShowAiModal] = useState(false);
   const [jobTitle, setJobTitle] = useState(defaultRole || "Software Engineer");
   const [experienceLevel, setExperienceLevel] = useState("Mid-level (3-5 years)");
-  const [customSkills, setCustomSkills] = useState(skillsList.slice(0, 6).join(", ") || "React, TypeScript, Node.js");
+  const [customSkills, setCustomSkills] = useState(
+    skillsList.slice(0, 6).join(", ") || "TypeScript, React, Node.js"
+  );
   const [isGenerating, setIsGenerating] = useState(false);
   const [isImproving, setIsImproving] = useState(false);
   const [aiError, setAiError] = useState("");
@@ -77,18 +79,15 @@ export default function SummaryStep({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-4">
+      <div className="bg-white p-5 md:p-6 rounded-xl border border-zinc-200/90 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3 mb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <h2 className="text-base font-bold text-zinc-950 tracking-tight flex items-center gap-2">
               <span>Professional Summary</span>
-              <span className="text-xs font-normal text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">
-                Step 2 of 7
-              </span>
             </h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Write a 2-4 sentence hook summarizing your career wins, technical scope, and core value proposition.
+            <p className="text-xs text-zinc-500 mt-0.5">
+              A 2–4 sentence high-impact overview of your expertise and accomplishments.
             </p>
           </div>
 
@@ -96,10 +95,10 @@ export default function SummaryStep({
             <button
               type="button"
               onClick={() => setShowAiModal(!showAiModal)}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-xs hover:from-indigo-600 hover:to-violet-700 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white shadow-2xs transition"
             >
-              <SparklesIcon className="w-3.5 h-3.5" />
-              <span>Generate with AI</span>
+              <SparklesIcon className="w-3.5 h-3.5 text-zinc-300" />
+              <span>AI Assist</span>
             </button>
 
             {summary && summary.length > 20 && (
@@ -107,9 +106,9 @@ export default function SummaryStep({
                 type="button"
                 disabled={isImproving}
                 onClick={handleImproveSummary}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 transition disabled:opacity-50"
               >
-                {isImproving ? <Spinner className="w-3.5 h-3.5 text-slate-600" /> : <SparklesIcon className="w-3.5 h-3.5 text-amber-500" />}
+                {isImproving ? <Spinner className="w-3.5 h-3.5 text-zinc-600" /> : <SparklesIcon className="w-3.5 h-3.5 text-zinc-500" />}
                 <span>{isImproving ? "Polishing..." : "Polish ATS"}</span>
               </button>
             )}
@@ -118,54 +117,54 @@ export default function SummaryStep({
 
         {/* AI Helper Accordion */}
         {showAiModal && (
-          <div className="mt-4 p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-3">
+          <div className="mb-4 p-4 rounded-lg bg-zinc-50 border border-zinc-200 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-indigo-950 uppercase tracking-wide flex items-center gap-1.5">
-                <SparklesIcon className="w-3.5 h-3.5 text-indigo-600" />
-                AI Summary Generator
+              <span className="text-xs font-bold text-zinc-900 uppercase tracking-wide flex items-center gap-1.5">
+                <SparklesIcon className="w-3.5 h-3.5 text-zinc-700" />
+                AI Summary Writer
               </span>
               <button
                 onClick={() => setShowAiModal(false)}
-                className="text-xs text-indigo-700 hover:text-indigo-900 font-medium"
+                className="text-xs text-zinc-400 hover:text-zinc-700"
               >
-                Close
+                ✕
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Target Job Title</label>
+                <label className="block font-medium text-zinc-700 mb-1">Target Job Title</label>
                 <input
                   type="text"
                   value={jobTitle}
                   onChange={(e) => setJobTitle(e.target.value)}
-                  placeholder="e.g. Full Stack Developer"
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                  placeholder="e.g. Senior Frontend Engineer"
+                  className="w-full px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Experience Level</label>
+                <label className="block font-medium text-zinc-700 mb-1">Experience Level</label>
                 <select
                   value={experienceLevel}
                   onChange={(e) => setExperienceLevel(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                  className="w-full px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 >
                   <option value="Entry level (0-2 years)">Entry level (0-2 years)</option>
                   <option value="Mid-level (3-5 years)">Mid-level (3-5 years)</option>
                   <option value="Senior (6+ years)">Senior (6+ years)</option>
-                  <option value="Lead / Staff Principal">Lead / Staff Principal</option>
+                  <option value="Staff / Principal">Staff / Principal</option>
                 </select>
               </div>
 
               <div className="md:col-span-2">
-                <label className="block font-medium text-slate-700 mb-1">Core Keywords / Skills</label>
+                <label className="block font-medium text-zinc-700 mb-1">Key Technologies & Domains</label>
                 <input
                   type="text"
                   value={customSkills}
                   onChange={(e) => setCustomSkills(e.target.value)}
-                  placeholder="e.g. Next.js, TypeScript, PostgreSQL, AWS"
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white"
+                  placeholder="e.g. Next.js, TypeScript, PostgreSQL, Distributed Systems"
+                  className="w-full px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"
                 />
               </div>
             </div>
@@ -176,25 +175,25 @@ export default function SummaryStep({
               <button
                 onClick={handleGenerateSummary}
                 disabled={isGenerating}
-                className="flex items-center gap-2 px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-zinc-900 hover:bg-zinc-800 text-white transition disabled:opacity-50"
               >
                 {isGenerating ? <Spinner className="w-3.5 h-3.5 text-white" /> : <SparklesIcon className="w-3.5 h-3.5" />}
-                <span>{isGenerating ? "Crafting Summary..." : "Apply AI Summary"}</span>
+                <span>{isGenerating ? "Generating..." : "Generate & Insert"}</span>
               </button>
             </div>
           </div>
         )}
 
-        <div className="mt-5">
+        <div>
           <textarea
             rows={5}
             value={summary || ""}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="Seasoned software engineer with 5+ years of experience delivering robust web platforms..."
-            className="w-full text-sm p-4 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition leading-relaxed bg-slate-50/40 hover:bg-white"
+            placeholder="Staff Software Engineer with 7+ years of experience architecting distributed cloud systems..."
+            className="w-full text-xs p-3.5 rounded-lg border border-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition leading-relaxed bg-zinc-50/40 hover:bg-white focus:bg-white"
           />
-          <div className="flex justify-between items-center text-xs text-slate-400 mt-1.5">
-            <span>Ideal length: 50–80 words (ATS sweet-spot)</span>
+          <div className="flex justify-between items-center text-[11px] text-zinc-400 mt-1">
+            <span>Recommended length: 50–80 words</span>
             <span>{summary ? summary.trim().split(/\s+/).filter(Boolean).length : 0} words</span>
           </div>
         </div>
@@ -202,4 +201,3 @@ export default function SummaryStep({
     </div>
   );
 }
-
