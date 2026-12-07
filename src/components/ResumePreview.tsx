@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import  React, { useState } from "react";
 import { IResume } from "@/types/resume.type";
-import { PrinterIcon } from "./Icons";
+import {  PrinterIcon } from "./Icons";
 
 interface ResumePreviewProps {
   data: Partial<IResume>;

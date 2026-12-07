@@ -1,7 +1,7 @@
 import React from "react";
 
-export function BrandLogo({ className = "w-7 h-7" }: { className?: string }) {
-  return (
+export  function BrandLogo({ className = "w-7 h-7" }: { className?: string }) {
+  return  (
     <div className={`relative flex items-center justify-center rounded-lg bg-zinc-950 text-white shadow-xs ${className}`}>
       <svg
         className="w-4 h-4 text-zinc-100"
