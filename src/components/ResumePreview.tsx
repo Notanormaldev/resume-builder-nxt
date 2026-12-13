@@ -12,12 +12,12 @@ interface ResumePreviewProps {
 export type TemplateType = "modern" | "classic" | "tech";
 
 export default function ResumePreview({ data, onPrint }: ResumePreviewProps) {
-  const [template, setTemplate] = useState<TemplateType>("modern");
-  const [scale, setScale] = useState<number>(100);
+    const [template, setTemplate] = useState<TemplateType>("modern");
+    const [scale, setScale] = useState<number>(100);
 
-  const {
-    PersonalInfo,
-    summary,
+   const {
+     PersonalInfo,
+     summary,
     WorkExp = [],
     Education = [],
     Projects = [],
