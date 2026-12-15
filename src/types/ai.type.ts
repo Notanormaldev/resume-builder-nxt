@@ -18,10 +18,10 @@ export interface genproject{
 }
 
 export interface genexpdes{
-    experiencelevel:string,
-    techstack:string[],
-    yoe:number,
-    jobrole:string
+      experiencelevel:string,
+     techstack:string[],
+      yoe:number,
+      jobrole:string
 }
 
 
