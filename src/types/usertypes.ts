@@ -4,8 +4,8 @@ export  interface Iuser{
         name:string,
          email:string,
           password:string,
-        createdAt?:Date,
-        updatedAt?:Date,//? means if is not their  is okay 
+          createdAt?:Date,
+          updatedAt?:Date,//? means if is not their  is okay 
         mobile:string
 }
 export  interface Registerbody{

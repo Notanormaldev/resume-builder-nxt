@@ -35,7 +35,7 @@ let userSchema = new mongoose.Schema<Userdocument>({
 
 userSchema.pre("save",function():void{
     if(!this.isModified("password")) return 
-    this.password = bcrypt.hashSync(this.password,10)
+     this.password = bcrypt.hashSync(this.password,10)
 })
 
 userSchema.methods.comparePass = function (candidatePassword:string) :boolean{
