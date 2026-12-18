@@ -4,9 +4,9 @@ import React from "react";
 import { BrandLogo, SparklesIcon, PrinterIcon, Spinner, CloudCheckIcon } from "./Icons";
 
 interface NavbarProps {
-  title: string;
-  onTitleChange: (val: string) => void;
-  onOpenATS: () => void;
+   title: string;
+    onTitleChange: (val: string) => void;
+    onOpenATS: () => void;
   onOpenAuth: () => void;
   onLoadSample: () => void;
   onSaveCloud: () => void;

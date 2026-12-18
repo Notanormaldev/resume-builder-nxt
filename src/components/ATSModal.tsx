@@ -13,8 +13,8 @@ interface ATSModalProps {
 
  export default function ATSModal({
   isOpen,
-  onClose,
-  resumeData,
+    onClose,
+   resumeData,
   onAddSkill,
 }: ATSModalProps) {
   const [loading, setLoading] = useState(false);
