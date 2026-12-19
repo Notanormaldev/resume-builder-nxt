@@ -33,8 +33,8 @@ export interface IProjects{
 export interface IEducation{
       institute:string;
        degree:string;
-      startdate:string;
-      enddate:string;
+        startdate:string;
+        enddate:string;
 }
 
 export interface IResume{
